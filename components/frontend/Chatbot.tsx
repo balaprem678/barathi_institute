@@ -195,7 +195,7 @@ export default function Chatbot() {
     const handleWhatsAppRedirect = () => {
         const text = `Hello, I am ${userData.name}. I am interested in ${userData.course} at the ${userData.branch}. My qualification is ${userData.qualification}. My contact number is ${userData.phone}.`;
         const encodedText = encodeURIComponent(text);
-        const number = whatsappNumber.replace(/[^0-9]/g, '') || '919345240003';
+        const number = whatsappNumber.replace(/[^0-9]/g, '') || '919566420052';
         window.open(`https://wa.me/${number}?text=${encodedText}`, '_blank');
     };
 
