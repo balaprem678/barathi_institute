@@ -295,7 +295,7 @@
 .inputField {
     flex: 1;
     background-color: #f1f3f5;
-    border: 1px solid transparent;
+    border: 1px solid #000;
     padding: 12px 16px;
     border-radius: 24px;
     font-size: 14px;

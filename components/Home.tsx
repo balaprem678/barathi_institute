@@ -10,6 +10,7 @@ import Partners from './partners'
 import EnquiryForm from './EnquiryForm';
 import "./home.scss";
 import Blogs from '@/app/(public)/blog/page';
+import { BadgeCheck, BriefcaseBusiness, FlaskConical, GraduationCap, Handshake } from 'lucide-react';
 
 interface Slide {
   id: number
@@ -143,59 +144,88 @@ export default function Home({ schemaScript }: { schemaScript?: string }) {
         />
       )}
 
+
+
       {/* Hero Slider Section */}
       <HomeBanner />
 
       {/* Affiliation Section */}
-      <section className="brand-logo sec-padd3 our_placements" style={{ padding: '40px 0' }}>
+      <section className="brand-logo sec-padd3 our_placements brand-affiliation">
         <div className="container">
-          <div className="row">
-            <div className="col-md-12">
-              <div className="award-column text-center" style={{ border: 'none' }}>
-                <div className="section-title">
-                  <h3 style={{ color: '#333', fontSize: '32px', fontWeight: '700', marginBottom: '15px' }}>College Affiliation</h3>
-                </div>
-                <ul className="award-list list_inline" style={{ listStyle: 'none', padding: 0, display: 'flex', justifyContent: 'center', gap: '40px' }}>
-                  <li><Image src={Images.a1} alt="Affiliation 1" width={150} height={100} /></li>
-                  <li><Image src={Images.a2} alt="Affiliation 2" width={150} height={100} /></li>
-                </ul>
+          <div className="affiliation-inner">
+            <div className="affiliation-heading">
+              <span className="affiliation-eyebrow">Growing through strong partnerships</span>
+              <h2>College <span>Affiliations</span></h2>
+              <p>We work with established academic institutions to support quality education and meaningful learning.</p>
+              <div className="affiliation-caption">
+                <span className="affiliation-caption-dot" aria-hidden="true" />
+                <span>Our academic partners</span>
               </div>
             </div>
+            <ul className="affiliation-list">
+              <li className="affiliation-card">
+                <span className="affiliation-card-label">Academic affiliation</span>
+                <Image src={Images.a1} alt="College affiliation partner" width={180} height={120} />
+              </li>
+              <li className="affiliation-card">
+                <span className="affiliation-card-label">Academic affiliation</span>
+                <Image src={Images.a2} alt="College affiliation partner" width={180} height={120} />
+              </li>
+            </ul>
           </div>
         </div>
       </section>
 
       {/* Unique Selling Points */}
-      <section className="unique-selling-section" style={{
-        background: 'linear-gradient(135deg, #0495f5 0%, #0378cc 100%)',
-        padding: '28px 0',
-        color: 'white'
-      }}>
-        <div className="container">
-          <div className="section-title text-center" style={{ marginBottom: '30px' }}>
-            <h3 style={{ fontSize: '32px' }}>Your Future Starts Here: Quality Education, Career Support</h3>
-            <p style={{ fontSize: '18px' }}>Looking for the right place to begin your career? Bharathi Institute is the right choice.</p>
+      <section className="unique-selling-section">
+        <div className="container usp-container">
+          <div className="usp-heading">
+            <span className="usp-eyebrow">The Bharathi advantage</span>
+            <h2>Your Future <span>Starts Here</span></h2>
+            <p>Quality education, practical learning and career support to help you take your next step with confidence.</p>
           </div>
-          <div className="row">
-            <div className="unique-selling-content" style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-              gap: '20px',
-              marginBottom: '30px'
-            }}>
-              {['100% Placement Assistance', 'Experienced Faculty', 'Modern Lab Facilities', 'Industry Tie-ups & Collaborations', 'Government-Approved Courses'].map((item, index) => (
-                <div className="item" key={index} style={{
-                  background: 'rgba(255,255,255,0.1)',
-                  padding: '20px',
-                  borderRadius: '10px',
-                  textAlign: 'center'
-                }}>
-                  <h4 style={{ color: 'white', fontSize: '18px' }}>{item}</h4>
-                </div>
-              ))}
-            </div>
+          <div className="unique-selling-content">
+            {[
+              {
+                title: 'Placement Assistance',
+                description: 'Get guidance and support as you prepare for your career.',
+                Icon: BriefcaseBusiness
+              },
+              {
+                title: 'Experienced Faculty',
+                description: 'Learn with guidance from experienced educators and professionals.',
+                Icon: GraduationCap
+              },
+              {
+                title: 'Modern Lab Facilities',
+                description: 'Build practical skills through hands-on learning.',
+                Icon: FlaskConical
+              },
+              {
+                title: 'Industry Collaborations',
+                description: 'Connect your learning with real-world industry perspectives.',
+                Icon: Handshake
+              },
+              {
+                title: 'Government-Approved Courses',
+                description: 'Choose from approved courses designed to prepare you for your field.',
+                Icon: BadgeCheck
+              }
+            ].map(({ title, description, Icon }) => (
+              <article className="usp-card" key={title}>
+                <span className="usp-icon" aria-hidden="true">
+                  <Icon size={25} strokeWidth={1.8} />
+                </span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
           </div>
-          <h4 style={{ textAlign: 'center', fontSize: '24px' }}>Explore Our In-Demand Courses & Kickstart Your Career!</h4>
+          <div className="usp-footer">
+            <span aria-hidden="true" />
+            <p>Explore our in-demand courses and kickstart your career.</p>
+            <span aria-hidden="true" />
+          </div>
         </div>
       </section>
 
@@ -224,48 +254,55 @@ export default function Home({ schemaScript }: { schemaScript?: string }) {
             <div className="about-content-side">
 
               <span className="mini-title">
-                ★ Trusted Educational Institution
+                About Bharathi Institute
               </span>
 
               <h2>
-                Transforming Students Into
-                <span> Future Professionals</span>
+                Learn with confidence.
+                <span>Build your future.</span>
               </h2>
 
               <p>
-                Bharathi Institute has been delivering excellence in
-                Hotel Management and Paramedical education for over
-                21 years through practical learning and career-focused
-                training programs.
+                For over 21 years, Bharathi Institute has delivered career-focused
+                education in Hotel Management and Paramedical fields, combining
+                practical learning with guidance from experienced faculty.
               </p>
 
               <div className="about-points">
 
                 <div className="point">
-                  ✓ Industry-Oriented Training
+                  <span className="about-point-check" aria-hidden="true">✓</span>
+                  <span>Industry-Oriented Training</span>
                 </div>
 
                 <div className="point">
-                  ✓ Practical Learning Methodology
+                  <span className="about-point-check" aria-hidden="true">✓</span>
+                  <span>Practical Learning Methodology</span>
                 </div>
 
                 <div className="point">
-                  ✓ Placement Assistance
+                  <span className="about-point-check" aria-hidden="true">✓</span>
+                  <span>Placement Assistance</span>
                 </div>
 
                 <div className="point">
-                  ✓ Experienced Faculty Team
+                  <span className="about-point-check" aria-hidden="true">✓</span>
+                  <span>Experienced Faculty Team</span>
                 </div>
               </div>
-              <Link href="/about"
-                className="about-btn">
+              <Link href="/about" className="about-btn">
                 Discover More
+                <span aria-hidden="true">→</span>
               </Link>
 
             </div>
 
           </div>
 
+          <div className="features-heading">
+            <span>THE BHARATHI ADVANTAGE</span>
+            <h3>A learning experience built around you</h3>
+          </div>
           <div className="features-grid">
 
             {features.map((item, index) => (

@@ -9,9 +9,14 @@ import Blog from '@/models/Blog';
 export const dynamic = 'force-dynamic';
 
 export default async function Blogs() {
-  await dbConnect();
-  // Fetch active blogs, featured first, then newest
-  const blogs = await Blog.find({ isActive: true }).sort({ isFeatured: -1, createdAt: -1 });
+  let blogLoadFailed = false;
+  const blogs = await dbConnect()
+    .then(() => Blog.find({ isActive: true }).sort({ isFeatured: -1, createdAt: -1 }))
+    .catch((error: unknown) => {
+      console.error('Error fetching blog posts:', error);
+      blogLoadFailed = true;
+      return [];
+    });
 
   return (
     <div className="blogs header_top mb-4">
@@ -28,7 +33,9 @@ export default async function Blogs() {
         {blogs.length === 0 ? (
           <div className="text-center py-5">
             <h3 className="text-xl text-muted">
-              No blog posts found. Check back soon!
+              {blogLoadFailed
+                ? 'Blog posts are temporarily unavailable. Please check back soon!'
+                : 'No blog posts found. Check back soon!'}
             </h3>
           </div>
         ) : (
