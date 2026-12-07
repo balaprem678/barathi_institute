@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-const SNOW_COUNT = 300;
+const SNOW_COUNT = 30;
 
 const css = `
   .christmas-snowfall-overlay {
